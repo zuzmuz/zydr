@@ -20,7 +20,8 @@ hello();`)
 <style scoped>
 .app-container {
   height: 100vh;
-  padding: 0 100px;
+  width: 80vw;
+  /* padding: 0 100px; */
 }
 
 .editor-container {
