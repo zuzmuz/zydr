@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Editor</title>
+    
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/material-darker.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/base16-light.min.css">
+    
+    <link rel="stylesheet" href="base.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Code Editor</h1>
+        <div class="controls">
+            <select id="languageSelect">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="xml">HTML/XML</option>
+                <option value="css">CSS</option>
+                <option value="sql">SQL</option>
+                <option value="markdown">Markdown</option>
+                <option value="clike">C/C++/Java</option>
+                <option value="php">PHP</option>
+                <option value="ruby">Ruby</option>
+                <option value="go">Go</option>
+            </select>
+            <select id="themeSelect">
+                <option value="dracula">Dracula</option>
+                <option value="monokai">Monokai</option>
+                <option value="material-darker">Material Dark</option>
+                <option value="base16-light">Light</option>
+                <option value="default">Default</option>
+            </select>
+            <button id="fontIncrease">A+</button>
+            <button id="fontDecrease">A-</button>
+            <button id="vimToggle" class="vim-toggle">Vim: OFF</button>
+        </div>
+    </div>
+    
+    <div class="editor-container">
+        <div class="editor-header">
+            <div class="file-name">
+                <span>📄</span>
+                <input type="text" id="fileName" value="untitled.js" placeholder="Enter filename...">
+            </div>
+            <div class="editor-actions">
+                <button id="copyBtn">📋 Copy</button>
+                <button id="clearBtn">🗑️ Clear</button>
+                <button id="downloadBtn">💾 Download</button>
+            </div>
+        </div>
+        
+        <textarea id="codeEditor">// Welcome to the Code Editor!
+// Start writing your code here...
+
+function greet(name) {
+    console.log(`Hello, ${name}!`);
+    return `Welcome to the code editor`;
+}
+
+// Example usage
+const message = greet("Developer");
+console.log(message);
+
+// Try changing the language and theme from the dropdown menus above
+</textarea>
+        
+        <div class="status-bar">
+            <div class="status-left">
+                <span id="lineInfo">Line: 1, Column: 1</span>
+                <span id="charCount">Characters: 0</span>
+            </div>
+            <div class="status-right">
+                <span id="vimMode" style="display: none; font-weight: bold; color: #48bb78;">-- NORMAL --</span>
+                <span id="wordCount">Words: 0</span>
+                <span id="modeInfo">JavaScript</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    
+    <!-- Language modes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/php/php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/ruby/ruby.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/go/go.min.js"></script>
+    
+    <!-- Add-ons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/selection/active-line.min.js"></script>
+    
+    <!-- Vim mode -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/keymap/vim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/dialog/dialog.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/search/searchcursor.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/dialog/dialog.min.css">
+    
+    <script src="code.js"></script>
+</body>
+</html>
